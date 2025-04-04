@@ -10,12 +10,18 @@ const port = 3001;
 app.use(bodyParser.json());
 app.use(cors());
 
-// MySQL database connection
-const db = mysql.createConnection({
+// MySQL database old connection you can replace to this if the new one not working 
+/*const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',  // Change to your MySQL user
   password: 'Dummy_Password',  // Add your MySQL password here
   database: 'app_database'
+});*/
+const db = mysql.createConnection({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
 });
 
 db.connect((err) => {
